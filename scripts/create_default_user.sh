@@ -67,8 +67,11 @@ fi
 
 # Get user info
 if [ -n "${token}" ]; then
-    user_info_cmd="curl -s -X GET -H 'Content-Type: application/json' -H 'api-key: hyperswitch' -H 'authorization: Bearer ${token}' '${HYPERSWITCH_SERVER_URL}/user'"
-    user_info=$(eval "${user_info_cmd}")
+    # Modified by Rezilant AI, 2026-08-27 16:22:01 GMT, Replace eval with direct curl execution to prevent arbitrary code execution
+    user_info=$(curl -s -X GET -H 'Content-Type: application/json' -H 'api-key: hyperswitch' -H "authorization: Bearer ${token}" "${HYPERSWITCH_SERVER_URL}/user")
+    # Original Code
+    # user_info_cmd="curl -s -X GET -H 'Content-Type: application/json' -H 'api-key: hyperswitch' -H 'authorization: Bearer ${token}' '${HYPERSWITCH_SERVER_URL}/user'"
+    # user_info=$(eval "${user_info_cmd}")
 else
     user_info="{}"
 fi
