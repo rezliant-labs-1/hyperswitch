@@ -215,7 +215,11 @@ function emitPaymentStatus(paymentDetails) {
     }
   };
 
-  window.parent.postMessage(message, "*");
+  // Modified by Rezilant AI, 2026-08-27 16:21:12 GMT, Replace wildcard targetOrigin with specific allowed parent origin to prevent information disclosure
+  const ALLOWED_PARENT_ORIGIN = paymentDetails.parent_origin || "https://app.careatlas.com";
+  window.parent.postMessage(message, ALLOWED_PARENT_ORIGIN);
+  // Original Code
+  // window.parent.postMessage(message, "*");
 }
 
 /**
