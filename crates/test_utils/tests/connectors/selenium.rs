@@ -268,7 +268,10 @@ pub trait SeleniumTest {
                         let saved_tests =
                             serde_json::to_string(&self.get_saved_testcases()).unwrap();
                         let conf = serde_json::to_string(&self.get_configs()).unwrap();
-                        let configs = self.get_configs().automation_configs.unwrap();
+                        // Modified by Rezilant AI, 2026-08-27 16:07:14 GMT, Replace .unwrap() with proper error propagation using ?
+                        let configs = self.get_configs().automation_configs.ok_or_else(|| WebDriverError::CustomError("Missing automation config".to_string()))?;
+                        // Original Code
+                        // let configs = self.get_configs().automation_configs.unwrap();
                         let hs_base_url = configs
                             .hs_base_url
                             .unwrap_or_else(|| "http://localhost:8080".to_string());
